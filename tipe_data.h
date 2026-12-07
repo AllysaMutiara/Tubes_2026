@@ -6,10 +6,15 @@ using namespace std;
 
 struct info_parent1{
     string id;
+    string nama;
+    int tahunBuka;
 };
 
 struct info_child1{
     string id;
+    string nama;
+    string jadwal;
+    int tahunLahir;
 };
 
 struct info_parent2{
