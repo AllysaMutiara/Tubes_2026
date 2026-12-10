@@ -6,15 +6,10 @@ using namespace std;
 
 struct info_parent1{
     string id;
-    string nama;
-    int tahunBuka;
 };
 
 struct info_child1{
     string id;
-    string nama;
-    string jadwal;
-    int tahunLahir;
 };
 
 struct info_parent2{
@@ -27,10 +22,15 @@ struct info_child2{
 
 struct info_parent3{
     string id;
+    string nama;
+    int tahunBuka;
 };
 
 struct info_child3{
     string id;
+    string nama;
+    string jadwal;
+    int tahunLahir;
 };
 
 void print_data(info_parent1 x, bool all);

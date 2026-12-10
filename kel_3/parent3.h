@@ -12,9 +12,13 @@ typedef struct elm_parent3 *adr_parent3;
 struct elm_parent3 {
     info_parent3 info;
     List_child3 child;
+    adr_parent3 next;
+    adr_parent3 prev;
 };
 
 struct List_parent3 {
+    adr_parent3 first;
+    adr_parent3 last;
 };
 
 void create_list_parent3(List_parent3 &L);

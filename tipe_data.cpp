@@ -1,6 +1,6 @@
 #include "tipe_data.h"
 
-void print_data(info_parent1 x, bool all){
+void print_data(info_parent3 x, bool all){
     cout << "[" << x.id << "]";
     if (all) {
         cout << " " << x.nama << " | Tahun Buka: " << x.tahunBuka;
@@ -8,7 +8,7 @@ void print_data(info_parent1 x, bool all){
     cout << endl;
 }
 
-void terima_data(info_parent1 &x, bool all){
+void terima_data(info_parent3 &x, bool all){
     cout << "ID Poli: ";
     cin >> x.id;
     if (all) {
@@ -19,7 +19,7 @@ void terima_data(info_parent1 &x, bool all){
     }
 }
 
-void print_data(info_child1 x, bool all){
+void print_data(info_child3 x, bool all){
     cout << "   - [" << x.id << "]";
     if (all) {
         cout << " " << x.nama
@@ -29,7 +29,7 @@ void print_data(info_child1 x, bool all){
     cout << endl;
 }
 
-void terima_data(info_child1 &x, bool all){
+void terima_data(info_child3 &x, bool all){
     cout << "ID Dokter: ";
     cin >> x.id;
     if (all){
