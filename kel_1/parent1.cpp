@@ -1,2 +1,81 @@
 #include "parent1.h"
 #include "relasi1.h"
+
+void delete_paren1(List_parent1 &L, adr_parent1 &P) {
+    if (P == nullptr || L.first == nullptr) {
+        P = nullptr;
+    } else if (P == L.first) {
+        delete_first_parent1(L, P);
+    } else if (P == L.last) {
+        delete_last_parent1(L, P);
+    } else {
+        P->prev->next = P->next;
+        P->next->prev = P->prev;
+        P->next = nullptr;
+        P->prev = nullptr;
+    }
+}
+
+void print_list_parent1(List_parent1 L, bool all) {
+    if (L.first == nullptr) {
+        cout << "List Poli kosong" << endl;
+    } else {
+        adr_parent1 P = L.first;
+        while (P != nullptr) {
+            print_data(P->info, all);
+            P = P->next;
+        }
+    }
+}
+
+// tambahan procedure print parent dan child
+void print_all_parent1_child1(List_parent1 L) {
+    if (L.first == nullptr) {
+        cout << "List Poli kosong" << endl;
+    } else {
+        adr_parent1 P = L.first;
+        while (P != nullptr) {
+            print_data(P->info, true);
+            if (P->child.first == nullptr) {
+                cout << "belum ada dokter" << endl;
+            } else {
+                print_list_child1(P->child, true);
+            }
+            P = P->next;
+        }
+    }
+}
+
+adr_parent1 find_element_parent1(List_parent1 L, info_parent1 x) {
+    adr_parent1 P = L.first;
+    while (P != nullptr && P->info.id != x.id) {
+        P = P->next;
+    }
+    return P;
+}
+
+void add_child1(adr_parent1 &R, adr_child1 K) {
+    if (R != nullptr && K != nullptr) {
+        insert_last_child1(R->child, K);
+    }
+}
+
+void remove_child1(adr_parent1 &R, adr_child1 &K) {
+    if (R == nullptr || K == nullptr || R->child.first == nullptr) {
+        K = nullptr;
+    } else if (R->child.first == K) {
+        R->child.first = K->next;
+        K->next = nullptr;
+    } else {
+        adr_child1 Q = R->child.first;
+        while (Q->next != nullptr && Q->next != K) {
+            Q = Q->next;
+        }
+        if (Q->next == K) {
+            Q->next = K->next;
+            K->next = nullptr;
+        } else {
+            K = nullptr;
+        }
+    }
+}

@@ -11,10 +11,14 @@ typedef struct elm_parent1 *adr_parent1;
 
 struct elm_parent1 {
     info_parent1 info;
-    List_rel1 relasi;
+    List_child1 child;
+    adr_parent1 next;
+    adr_parent1 prev;
 };
 
 struct List_parent1 {
+    adr_parent1 first;
+    adr_parent1 last;
 };
 
 void create_list_parent1(List_parent1 &L);
