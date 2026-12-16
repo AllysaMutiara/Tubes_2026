@@ -2,6 +2,7 @@
 #define TIPE_DATA_H_INCLUDED
 
 #include <iostream>
+#include <string>
 using namespace std;
 
 struct info_parent1{

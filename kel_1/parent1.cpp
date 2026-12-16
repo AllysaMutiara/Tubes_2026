@@ -1,7 +1,63 @@
 #include "parent1.h"
 #include "relasi1.h"
 
-void delete_paren1(List_parent1 &L, adr_parent1 &P) {
+void create_list_parent1(List_parent1 &L) {
+    L.first = nullptr;
+    L.last = nullptr;
+}
+
+adr_parent1 alokasi_parent1(info_parent1 x) {
+    adr_parent1 P = new elm_parent1;
+    P->info = x;
+    P->next = nullptr;
+    P->prev = nullptr;
+    create_list_child1(P->child);
+    return P;
+}
+
+void insert_last_parent1(List_parent1 &L, adr_parent1 P) {
+    if (L.first == nullptr && L.last == nullptr) {
+        L.first = P;
+        L.last = P;
+    } else {
+        L.last->next = P;
+        P->prev = L.last;
+        L.last = P;
+    }
+
+}
+
+void delete_first_parent1(List_parent1 &L, adr_parent1 &P) {
+    if (L.first == nullptr) {
+        P = nullptr;
+    } else if (L.first == L.last) {
+        P = L.first;
+        L.first = nullptr;
+        L.last = nullptr;
+    } else {
+        P = L.first;
+        L.first = P->next;
+        L.first->prev = nullptr;
+        P->next = nullptr;
+    }
+}
+
+void delete_last_parent1(List_parent1 &L, adr_parent1 &P) {
+    if (L.first == nullptr) {
+        P = nullptr;
+    } else if (L.first == L.last) {
+        P = L.last;
+        L.first = nullptr;
+        L.last = nullptr;
+    } else {
+        P = L.last;
+        L.last = P->prev;
+        L.last->next = nullptr;
+        P->prev = nullptr;
+    }
+}
+
+void delete_parent1(List_parent1 &L, adr_parent1 &P) {
     if (P == nullptr || L.first == nullptr) {
         P = nullptr;
     } else if (P == L.first) {
