@@ -1,9 +1,5 @@
 #include "relasi1.h"
 
-static void cetak_child(adr_child1 c) {
-    cout << "[child @" << c << "]";
-}
-
 void create_list_rel1(List_rel1 &L) {
     L.first = NULL;
     L.last = NULL;
@@ -31,9 +27,9 @@ void insert_last_rel1(List_rel1 &L, adr_rel1 P) {
 
 void delete_first_rel1(List_rel1 &L, adr_rel1 &P) {
     P = NULL;
-    if (L.first == NULL) return;      
+    if (L.first == NULL) return;
     P = L.first;
-    if (L.first == L.last) {          
+    if (L.first == L.last) {
         L.first = NULL;
         L.last = NULL;
     } else {
@@ -45,9 +41,9 @@ void delete_first_rel1(List_rel1 &L, adr_rel1 &P) {
 
 void delete_last_rel1(List_rel1 &L, adr_rel1 &P) {
     P = NULL;
-    if (L.first == NULL) return;      
+    if (L.first == NULL) return;
     P = L.last;
-    if (L.first == L.last) {          
+    if (L.first == L.last) {
         L.first = NULL;
         L.last = NULL;
     } else {
@@ -56,6 +52,7 @@ void delete_last_rel1(List_rel1 &L, adr_rel1 &P) {
         P->prev = NULL;
     }
 }
+
 void delete_rel1(List_rel1 &L, adr_rel1 &P) {
     if (P == NULL || L.first == NULL) return;
 
@@ -70,6 +67,7 @@ void delete_rel1(List_rel1 &L, adr_rel1 &P) {
         P->prev = NULL;
     }
 }
+
 void print_list_rel1(List_rel1 L, bool all) {
     if (L.first == NULL) {
         cout << "(relasi kosong)" << endl;
@@ -77,8 +75,11 @@ void print_list_rel1(List_rel1 L, bool all) {
     }
     adr_rel1 P = L.first;
     while (P != NULL) {
-        cetak_child(P->child);
-        cout << endl;
+        if (P->child == NULL) {
+            cout << "(dokter tidak ada)" << endl;
+        } else {
+            cout << P->child->info.id << " - " << P->child->info.nama << endl;
+        }
         if (!all) break;
         P = P->next;
     }

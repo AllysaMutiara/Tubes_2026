@@ -5,13 +5,13 @@
 #include <string>
 using namespace std;
 
-struct info_parent1{
+struct info_parent1{ //poli
     string id;
     string nama;
     int tahunBuka;
 };
 
-struct info_child1{
+struct info_child1{ //dokter
     string id;
     string nama;
     string jadwal;

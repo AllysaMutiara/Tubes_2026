@@ -91,11 +91,7 @@ void print_all_parent1_child1(List_parent1 L) {
         adr_parent1 P = L.first;
         while (P != nullptr) {
             print_data(P->info, true);
-            if (P->child.first == nullptr) {
-                cout << "belum ada dokter" << endl;
-            } else {
-                print_list_child1(P->child, true);
-            }
+            print_list_child1(P->child, true);
             P = P->next;
         }
     }
@@ -116,38 +112,24 @@ void add_child1(adr_parent1 &R, adr_child1 K) {
 }
 
 void remove_child1(adr_parent1 &R, adr_child1 &K) {
-    if (R == nullptr || K == nullptr || R->child.first == nullptr) {
+    if (R == nullptr || K == nullptr) {
         K = nullptr;
-    } else if (R->child.first == K) {
-        R->child.first = K->next;
-        K->next = nullptr;
     } else {
-        adr_child1 Q = R->child.first;
-        while (Q->next != nullptr && Q->next != K) {
-            Q = Q->next;
-        }
-        if (Q->next == K) {
-            Q->next = K->next;
-            K->next = nullptr;
-        } else {
-            K = nullptr;
-        }
+        delete_child1(R->child, K);
     }
 }
 
 // fungsi pencarian dokter untuk integrasi Kelompok 2
 adr_child1 cari_dokter(List_parent1 L, string idDokter, adr_parent1 &poliAsal) {
+    info_child1 x;
+    x.id = idDokter;
     poliAsal = L.first;
     while (poliAsal != nullptr) {
-        adr_child1 C = poliAsal->child.first;
-        while (C != nullptr) {
-            if (C->info.id == idDokter) {
-                return C;
-            }
-            C = C->next;
+        adr_child1 C = find_element_child1(poliAsal->child, x); 
+        if (C != nullptr) {
+            return C;
         }
         poliAsal = poliAsal->next;
     }
-    poliAsal = nullptr;
     return nullptr;
 }

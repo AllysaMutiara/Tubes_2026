@@ -29,10 +29,10 @@ void menu_1(List_parent1 &L_p1, List_child1 &L_c1){
         cout << "0. Kembali ke Menu Utama\n";
         cout << "Pilih menu: ";
         cin >> pilihan;
-        if (cin.fail()) {          // input bukan angka
-            cin.clear();           // pulihkan cin
-            cin.ignore(1000, '\n'); // buang sisa input yang salah
-            pilihan = -1;          // anggap pilihan tidak valid
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            pilihan = -1;   
         }
 
         switch (pilihan) {
