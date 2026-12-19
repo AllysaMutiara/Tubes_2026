@@ -12,9 +12,13 @@ typedef struct elm_rel2 *adr_rel2;
 struct elm_rel2{
     adr_parent2 parent;
     adr_child2 child;
+    adr_rel2 next;
+    adr_rel2 prev;
 };
 
 struct List_rel2{
+    adr_rel2 first;
+    adr_rel2 last;
 };
 
 void create_list_rel2(List_rel2 &L);
