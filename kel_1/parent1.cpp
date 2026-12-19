@@ -84,7 +84,6 @@ void print_list_parent1(List_parent1 L, bool all) {
     }
 }
 
-// tambahan procedure print parent dan child
 void print_all_parent1_child1(List_parent1 L) {
     if (L.first == nullptr) {
         cout << "List Poli kosong" << endl;
@@ -134,4 +133,21 @@ void remove_child1(adr_parent1 &R, adr_child1 &K) {
             K = nullptr;
         }
     }
+}
+
+// fungsi pencarian dokter untuk integrasi Kelompok 2
+adr_child1 cari_dokter(List_parent1 L, string idDokter, adr_parent1 &poliAsal) {
+    poliAsal = L.first;
+    while (poliAsal != nullptr) {
+        adr_child1 C = poliAsal->child.first;
+        while (C != nullptr) {
+            if (C->info.id == idDokter) {
+                return C;
+            }
+            C = C->next;
+        }
+        poliAsal = poliAsal->next;
+    }
+    poliAsal = nullptr;
+    return nullptr;
 }

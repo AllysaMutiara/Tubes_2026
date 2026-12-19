@@ -36,4 +36,7 @@ adr_parent1 find_element_parent1(List_parent1 L, info_parent1 x);
 void add_child1(adr_parent1 &R, adr_child1 K);
 void remove_child1(adr_parent1 &R, adr_child1 &K);
 
+void print_all_parent1_child1(List_parent1 L);
+adr_child1 cari_dokter(List_parent1 L, string idDokter, adr_parent1 &poliAsal); // pencarian dokter untuk Kelompok 2
+
 #endif // PARENT1_H_INCLUDED

@@ -10,9 +10,13 @@ typedef struct elm_rel1 *adr_rel1;
 
 struct elm_rel1 {
     adr_child1 child;
+    adr_rel1 next;
+    adr_rel1 prev;
 };
 
 struct List_rel1 {
+    adr_rel1 first;
+    adr_rel1 last;
 };
 
 void create_list_rel1(List_rel1 &L);
